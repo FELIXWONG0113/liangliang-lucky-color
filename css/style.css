@@ -1,0 +1,366 @@
+/* ===== 重置与基础 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --main-color: #FFB6A3;
+  --main-color-light: #FFD4C7;
+  --text-main: #333;
+  --text-sub: #666;
+  --text-light: #999;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: linear-gradient(160deg, #FFF6F0 0%, #F0F6FF 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.6s ease;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 24px 20px 36px;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: max(36px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 背景装饰层 ===== */
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+  filter: blur(1px);
+  animation: float 9s ease-in-out infinite;
+}
+
+.dot-1 { width: 70px; height: 70px; background: #FFB6A3; top: 6%;   left: -25px; animation-delay: 0s; }
+.dot-2 { width: 45px; height: 45px; background: #9CAF88; top: 28%;  right: -15px; animation-delay: 1.2s; }
+.dot-3 { width: 55px; height: 55px; background: #C8A2C8; bottom: 22%; left: -20px; animation-delay: 2.4s; }
+.dot-4 { width: 38px; height: 38px; background: #F5D547; bottom: 8%;  right: 18px; animation-delay: 3.6s; }
+
+.star {
+  position: absolute;
+  font-size: 18px;
+  color: #FFB6A3;
+  opacity: 0.5;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+
+.star-1 { top: 12%;    right: 14%; animation-delay: 0s; }
+.star-2 { bottom: 42%; left: 8%;   animation-delay: 1.5s; }
+.star-3 { top: 50%;    right: 10%; animation-delay: 2.8s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%      { transform: translateY(-22px) translateX(12px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50%      { opacity: 0.7;  transform: scale(1.25); }
+}
+
+/* ===== 日期栏 ===== */
+.date-bar {
+  font-size: 15px;
+  color: var(--text-light);
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  animation: fadeInDown 0.6s ease;
+  z-index: 1;
+}
+
+/* ===== 干支五行信息 ===== */
+.wuxing-info {
+  font-size: 13px;
+  color: var(--text-sub);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 20px;
+  animation: fadeInDown 0.6s ease 0.05s both;
+  z-index: 1;
+}
+
+/* ===== 专属名字 ===== */
+.owner-name {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--main-color) 0%, #E879A9 50%, #9B6BCC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 8px;
+  margin-bottom: 16px;
+  animation: fadeInDown 0.6s ease both;
+  z-index: 1;
+}
+
+/* ===== 标题 ===== */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 24px;
+  text-align: center;
+  letter-spacing: 1px;
+  animation: fadeInDown 0.6s ease 0.1s both;
+  z-index: 1;
+}
+
+.title-deco {
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+/* ===== 主幸运色卡 ===== */
+.main-card {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 22px 22px 20px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+}
+
+/* 颜色等级标签 */
+.grade-tag {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-light) 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 5px 18px;
+  border-radius: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  white-space: nowrap;
+  transition: background 0.5s ease;
+}
+
+.color-block {
+  width: 100%;
+  height: 170px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-light) 100%);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.3);
+  margin-bottom: 18px;
+  transition: background 0.5s ease;
+}
+
+.color-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.color-blessing {
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+  letter-spacing: 1px;
+  transition: opacity 0.3s ease;
+  min-height: 20px;
+  line-height: 1.5;
+  padding: 0 8px;
+}
+
+/* ===== 备选好运色 ===== */
+.section-label {
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 2px;
+  margin-top: 28px;
+  margin-bottom: 14px;
+  align-self: flex-start;
+  padding-left: 6px;
+  z-index: 1;
+  animation: fadeInDown 0.6s ease 0.2s both;
+}
+
+.alt-row {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 1;
+}
+
+.alt-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.5s ease forwards;
+}
+
+.alt-card:nth-child(1) { animation-delay: 0.35s; }
+.alt-card:nth-child(2) { animation-delay: 0.45s; }
+.alt-card:nth-child(3) { animation-delay: 0.55s; }
+
+.alt-block {
+  width: 100%;
+  height: 56px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: transform 0.2s ease;
+}
+
+.alt-card:active .alt-block {
+  transform: scale(0.95);
+}
+
+.alt-name {
+  font-size: 13px;
+  color: var(--text-sub);
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ===== 操作按钮 ===== */
+.action-btn {
+  margin-top: 32px;
+  padding: 0 36px;
+  height: 48px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color-light) 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 1;
+  animation: fadeInUp 0.5s ease 0.7s both;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.action-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+/* ===== 底部 ===== */
+.footer {
+  margin-top: 32px;
+  font-size: 11px;
+  color: #bbb;
+  letter-spacing: 1px;
+  z-index: 1;
+  animation: fadeInUp 0.5s ease 1s both;
+  text-align: center;
+}
+
+/* ===== 动画关键帧 ===== */
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.8) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeInDown {
+  0%   { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 重新触发主卡弹性动画 */
+.replay {
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* ===== 响应式适配 ===== */
+@media (min-width: 414px) {
+  .color-name { font-size: 30px; }
+  .title      { font-size: 24px; }
+  .color-block { height: 186px; }
+}
+
+@media (max-width: 360px) {
+  .main-card  { padding: 20px 18px 18px; }
+  .color-block { height: 150px; }
+  .alt-card   { padding: 12px 6px 10px; }
+  .alt-block  { height: 50px; }
+  .color-name { font-size: 26px; letter-spacing: 3px; }
+  .title      { font-size: 20px; }
+  .grade-legend { padding: 14px 12px; }
+  .legend-swatch { width: 24px; height: 24px; }
+}
+
+/* 大屏（桌面）居中显示 */
+@media (min-width: 600px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app {
+    min-height: auto;
+    padding: 40px 32px;
+  }
+}
